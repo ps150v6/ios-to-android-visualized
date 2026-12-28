@@ -1,0 +1,1514 @@
+/* ==========================================================================
+   ScenesGroupC — Decks 7–9 (Architecture & Hilt DI, Legacy Views & Interop,
+   Testing & Tooling). Self-contained .vsc-* classes, mobile-first zero-overflow.
+   ========================================================================== */
+
+.vsc-scene,
+.vsc-scene * {
+  box-sizing: border-box;
+}
+
+.vsc-scene {
+  --vsc-teal: #0d9488;
+  --vsc-teal-soft: rgba(13, 148, 136, 0.13);
+  --vsc-xml: #475569;
+  --vsc-xml-soft: rgba(71, 85, 105, 0.12);
+  --vsc-orange: #ea580c;
+  --vsc-orange-soft: rgba(234, 88, 12, 0.13);
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  color: var(--text-primary, #0f172a);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Authentic IDE Fonts */
+.vsc-code-ios {
+  font-family: var(--font-swift, 'SF Mono', ui-monospace, Menlo, monospace);
+  font-size: 0.76rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.vsc-code-android {
+  font-family: var(--font-kotlin, 'JetBrains Mono', ui-monospace, Menlo, monospace);
+  font-size: 0.76rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+/* Shared Toolbar & Controls */
+.vsc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-controls-between {
+  justify-content: space-between;
+}
+
+.vsc-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-subtle, #f1f5f9);
+  border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.1));
+  max-width: 100%;
+}
+
+.vsc-seg-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary, #475569);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  min-height: 32px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.vsc-seg-btn:hover {
+  color: var(--text-primary, #0f172a);
+}
+
+.vsc-seg-btn[aria-pressed='true'],
+.vsc-seg-btn.is-active {
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  border-color: var(--border-strong, rgba(15, 23, 42, 0.18));
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.vsc-seg-btn.is-danger[aria-pressed='true'] {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.12));
+  color: var(--danger-accent, #dc2626);
+  border-color: var(--danger-accent, #dc2626);
+}
+
+.vsc-seg-btn.is-safe[aria-pressed='true'] {
+  background: var(--android-soft, rgba(22, 163, 74, 0.12));
+  color: var(--android-accent, #16a34a);
+  border-color: var(--android-accent, #16a34a);
+}
+
+.vsc-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong, rgba(15, 23, 42, 0.18));
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  min-height: 34px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 140ms ease, border-color 140ms ease, transform 100ms ease;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.vsc-btn:hover:not(:disabled) {
+  background: var(--bg-subtle, #f1f5f9);
+}
+
+.vsc-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.vsc-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vsc-btn-primary {
+  background: var(--android-accent, #16a34a);
+  border-color: var(--android-accent, #16a34a);
+  color: #ffffff;
+}
+
+.vsc-btn-primary:hover:not(:disabled) {
+  filter: brightness(0.95);
+  background: var(--android-accent, #16a34a);
+}
+
+.vsc-btn-ios {
+  background: var(--ios-soft, rgba(0, 122, 255, 0.1));
+  border-color: var(--ios-accent, #007aff);
+  color: var(--ios-accent, #007aff);
+}
+
+.vsc-btn-warn {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.12));
+  border-color: var(--warn-accent, #d97706);
+  color: var(--warn-accent, #d97706);
+}
+
+.vsc-btn-danger {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.1));
+  border-color: var(--danger-accent, #dc2626);
+  color: var(--danger-accent, #dc2626);
+}
+
+/* Badges & Pills */
+.vsc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 650;
+  line-height: 1.35;
+  border: 1px solid transparent;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.vsc-pill-ios {
+  background: var(--ios-soft, rgba(0, 122, 255, 0.1));
+  color: var(--ios-accent, #007aff);
+  border-color: rgba(0, 122, 255, 0.24);
+}
+
+.vsc-pill-android {
+  background: var(--android-soft, rgba(22, 163, 74, 0.1));
+  color: var(--android-accent, #16a34a);
+  border-color: rgba(22, 163, 74, 0.26);
+}
+
+.vsc-pill-warn {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.12));
+  color: var(--warn-accent, #d97706);
+  border-color: rgba(217, 119, 6, 0.28);
+}
+
+.vsc-pill-danger {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.1));
+  color: var(--danger-accent, #dc2626);
+  border-color: rgba(220, 38, 38, 0.28);
+}
+
+.vsc-pill-neutral {
+  background: var(--bg-subtle, #f1f5f9);
+  color: var(--text-secondary, #475569);
+  border-color: var(--border-subtle, rgba(15, 23, 42, 0.12));
+}
+
+.vsc-pill-teal {
+  background: var(--vsc-teal-soft);
+  color: var(--vsc-teal);
+  border-color: rgba(13, 148, 136, 0.28);
+}
+
+.vsc-pill-xml {
+  background: var(--vsc-xml-soft);
+  color: var(--vsc-xml);
+  border-color: rgba(71, 85, 105, 0.26);
+}
+
+/* Info Callout / Footer strip */
+.vsc-callout {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-elevated, #f8fafc);
+  border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.1));
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary, #475569);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-callout-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+  font-size: 0.82rem;
+}
+
+.vsc-callout.is-danger {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.08));
+  border-color: var(--danger-accent, #dc2626);
+}
+
+.vsc-callout.is-safe {
+  background: var(--android-soft, rgba(22, 163, 74, 0.08));
+  border-color: var(--android-accent, #16a34a);
+}
+
+.vsc-callout.is-warn {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.1));
+  border-color: var(--warn-accent, #d97706);
+}
+
+/* Generic Card Surface */
+.vsc-panel {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.1));
+}
+
+.vsc-label-sm {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted, #64748b);
+}
+
+/* ==========================================================================
+   1. arch-udf-layers
+   ========================================================================== */
+.vsc-udf-shell {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  gap: 8px;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-udf-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 2px;
+  border-radius: 10px;
+  background: var(--bg-subtle, #f1f5f9);
+  border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.08));
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-muted, #64748b);
+}
+
+.vsc-udf-rail-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.vsc-udf-rail.is-down {
+  background: var(--ios-soft, rgba(0, 122, 255, 0.1));
+  border-color: var(--ios-accent, #007aff);
+  color: var(--ios-accent, #007aff);
+}
+
+.vsc-udf-rail.is-up {
+  background: var(--android-soft, rgba(22, 163, 74, 0.1));
+  border-color: var(--android-accent, #16a34a);
+  color: var(--android-accent, #16a34a);
+}
+
+.vsc-udf-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vsc-udf-layer {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--bg-surface, #ffffff);
+  border: 1.5px solid var(--border-subtle, rgba(15, 23, 42, 0.12));
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 160ms ease, background 160ms ease, transform 140ms ease;
+  min-width: 0;
+}
+
+.vsc-udf-layer:hover {
+  border-color: var(--border-strong, rgba(15, 23, 42, 0.28));
+}
+
+.vsc-udf-layer.is-selected {
+  border-color: var(--android-accent, #16a34a);
+  background: var(--bg-elevated, #f8fafc);
+}
+
+.vsc-udf-layer.is-pulse-down {
+  border-color: var(--ios-accent, #007aff);
+  background: var(--ios-soft, rgba(0, 122, 255, 0.09));
+}
+
+.vsc-udf-layer.is-pulse-up {
+  border-color: var(--android-accent, #16a34a);
+  background: var(--android-soft, rgba(22, 163, 74, 0.1));
+}
+
+.vsc-udf-layer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.vsc-udf-layer-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+}
+
+.vsc-udf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   2. arch-hilt-scopes
+   ========================================================================== */
+.vsc-timeline-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.1));
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-timeline-axis {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border-subtle, rgba(15, 23, 42, 0.14));
+}
+
+.vsc-axis-stop {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--text-muted, #64748b);
+  text-align: center;
+  line-height: 1.2;
+  padding: 3px 2px;
+  border-radius: 6px;
+  overflow-wrap: break-word;
+}
+
+.vsc-axis-stop.is-now {
+  background: var(--android-soft, rgba(22, 163, 74, 0.12));
+  color: var(--android-accent, #16a34a);
+  font-weight: 750;
+}
+
+.vsc-scope-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.vsc-scope-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.vsc-scope-track {
+  position: relative;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bg-subtle, #f1f5f9);
+  border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.08));
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.vsc-scope-bar {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: left 260ms ease, width 260ms ease, background 200ms ease, opacity 200ms ease;
+}
+
+.vsc-scope-bar.is-alive {
+  background: var(--android-soft, rgba(22, 163, 74, 0.18));
+  border: 1px solid var(--android-accent, #16a34a);
+  color: var(--android-accent, #16a34a);
+}
+
+.vsc-scope-bar.is-recreated {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.18));
+  border: 1px solid var(--warn-accent, #d97706);
+  color: var(--warn-accent, #d97706);
+}
+
+.vsc-scope-bar.is-dead {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.12));
+  border: 1px dashed var(--danger-accent, #dc2626);
+  color: var(--danger-accent, #dc2626);
+  opacity: 0.72;
+}
+
+.vsc-cursor-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--text-primary, #0f172a);
+  pointer-events: none;
+  transition: left 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+
+/* ==========================================================================
+   3. arch-di-wiring
+   ========================================================================== */
+.vsc-di-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-di-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vsc-di-node {
+  appearance: none;
+  text-align: left;
+  width: 100%;
+  padding: 10px 11px;
+  border-radius: 11px;
+  background: var(--bg-surface, #ffffff);
+  border: 1.5px solid var(--border-subtle, rgba(15, 23, 42, 0.14));
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 150ms ease, background 150ms ease;
+  min-width: 0;
+}
+
+.vsc-di-node:hover {
+  border-color: var(--border-strong, rgba(15, 23, 42, 0.3));
+}
+
+.vsc-di-node.is-active {
+  border-color: var(--android-accent, #16a34a);
+  background: var(--android-soft, rgba(22, 163, 74, 0.08));
+}
+
+.vsc-di-node.is-active-warn {
+  border-color: var(--warn-accent, #d97706);
+  background: var(--warn-soft, rgba(217, 119, 6, 0.09));
+}
+
+.vsc-di-hub {
+  padding: 10px;
+  border-radius: 11px;
+  background: var(--bg-elevated, #f8fafc);
+  border: 1.5px dashed var(--android-accent, #16a34a);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+  min-width: 96px;
+}
+
+.vsc-di-param {
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: var(--bg-subtle, #f1f5f9);
+  border: 1px solid transparent;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.vsc-di-param.is-lit-green {
+  background: var(--android-soft, rgba(22, 163, 74, 0.13));
+  border-color: var(--android-accent, #16a34a);
+}
+
+.vsc-di-param.is-lit-warn {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.14));
+  border-color: var(--warn-accent, #d97706);
+}
+
+/* ==========================================================================
+   4. arch-multi-module
+   ========================================================================== */
+.vsc-mod-graph {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.1));
+}
+
+.vsc-mod-tier {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.vsc-mod-box {
+  flex: 1 1 115px;
+  max-width: 210px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-subtle, rgba(15, 23, 42, 0.15));
+  background: var(--bg-elevated, #f8fafc);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.vsc-mod-box.is-edited {
+  border-color: var(--warn-accent, #d97706);
+  background: var(--warn-soft, rgba(217, 119, 6, 0.14));
+}
+
+.vsc-mod-box.is-blast {
+  border-color: var(--danger-accent, #dc2626);
+  background: var(--danger-soft, rgba(220, 38, 38, 0.11));
+}
+
+.vsc-mod-box.is-cached {
+  border-color: var(--android-accent, #16a34a);
+  background: var(--android-soft, rgba(22, 163, 74, 0.09));
+}
+
+.vsc-mod-box.is-api {
+  border-style: dashed;
+  border-color: var(--ios-accent, #007aff);
+  background: var(--ios-soft, rgba(0, 122, 255, 0.08));
+}
+
+.vsc-mod-arrow-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  color: var(--text-muted, #64748b);
+  font-weight: 600;
+}
+
+.vsc-metric-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vsc-metric-card {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg-elevated, #f8fafc);
+  border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.1));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vsc-metric-val {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+}
+
+/* ==========================================================================
+   5. views-constraintlayout
+   ========================================================================== */
+.vsc-cl-stage {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle, #f1f5f9);
+  border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.1));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-cl-viewport {
+  width: 100%;
+  border-radius: 12px;
+  background: var(--bg-surface, #ffffff);
+  border: 2px solid var(--border-strong, rgba(15, 23, 42, 0.24));
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: max-width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  min-width: 0;
+}
+
+.vsc-cl-viewport.is-compact {
+  max-width: 310px;
+}
+
+.vsc-cl-viewport.is-expanded {
+  max-width: 100%;
+}
+
+.vsc-cl-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--bg-elevated, #f8fafc);
+  border: 1px dashed var(--border-strong, rgba(15, 23, 42, 0.2));
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-cl-spring {
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--android-accent, #16a34a) 0 5px,
+    transparent 5px 8px
+  );
+  min-width: 8px;
+  transition: flex-grow 180ms ease;
+}
+
+.vsc-cl-pin {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--android-accent, #16a34a);
+  flex-shrink: 0;
+}
+
+.vsc-cl-box {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--android-soft, rgba(22, 163, 74, 0.14));
+  border: 1.5px solid var(--android-accent, #16a34a);
+  color: var(--text-primary, #0f172a);
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  transition: flex-grow 200ms ease, width 200ms ease;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vsc-cl-chain {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  background: var(--bg-elevated, #f8fafc);
+  border: 1px dashed var(--border-subtle, rgba(15, 23, 42, 0.16));
+}
+
+.vsc-cl-chain.chain-spread {
+  justify-content: space-around;
+}
+
+.vsc-cl-chain.chain-packed {
+  justify-content: center;
+  gap: 6px;
+}
+
+.vsc-cl-chain.chain-spread-inside {
+  justify-content: space-between;
+}
+
+.vsc-cl-chip {
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: var(--ios-soft, rgba(0, 122, 255, 0.11));
+  border: 1px solid var(--ios-accent, #007aff);
+  color: var(--ios-accent, #007aff);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.vsc-slider-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.vsc-range {
+  flex: 1 1 140px;
+  accent-color: var(--android-accent, #16a34a);
+  cursor: pointer;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   6. views-fragment-leak
+   ========================================================================== */
+.vsc-steps-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.vsc-step-btn {
+  appearance: none;
+  padding: 7px 6px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-subtle, rgba(15, 23, 42, 0.12));
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-secondary, #475569);
+  font-family: inherit;
+  font-size: 0.71rem;
+  font-weight: 650;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  transition: border-color 140ms ease, background 140ms ease;
+  min-width: 0;
+}
+
+.vsc-step-btn.is-active {
+  border-color: var(--android-accent, #16a34a);
+  background: var(--android-soft, rgba(22, 163, 74, 0.1));
+  color: var(--text-primary, #0f172a);
+}
+
+.vsc-step-btn.is-active-danger {
+  border-color: var(--danger-accent, #dc2626);
+  background: var(--danger-soft, rgba(220, 38, 38, 0.1));
+  color: var(--danger-accent, #dc2626);
+}
+
+.vsc-dual-life {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-life-card {
+  padding: 11px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border-subtle, rgba(15, 23, 42, 0.12));
+  background: var(--bg-surface, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.vsc-life-card.is-alive {
+  border-color: var(--android-accent, #16a34a);
+}
+
+.vsc-life-card.is-destroyed {
+  border-style: dashed;
+  border-color: var(--text-muted, #64748b);
+  background: var(--bg-subtle, #f1f5f9);
+}
+
+.vsc-life-card.is-leaking {
+  border-color: var(--danger-accent, #dc2626);
+  background: var(--danger-soft, rgba(220, 38, 38, 0.08));
+  animation: vsc-pulse-danger 1.6s ease-in-out infinite;
+}
+
+@keyframes vsc-pulse-danger {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+  }
+}
+
+.vsc-collector-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* ==========================================================================
+   7. views-recyclerview-pool
+   ========================================================================== */
+.vsc-rv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: 10px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-rv-viewport {
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--bg-surface, #ffffff);
+  border: 2px solid var(--border-strong, rgba(15, 23, 42, 0.22));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.vsc-rv-row {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg-elevated, #f8fafc);
+  border: 1.5px solid var(--border-subtle, rgba(15, 23, 42, 0.12));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: transform 200ms ease, border-color 180ms ease, background 180ms ease;
+  min-width: 0;
+}
+
+.vsc-rv-row.is-rebound {
+  border-color: var(--ios-accent, #007aff);
+  background: var(--ios-soft, rgba(0, 122, 255, 0.08));
+}
+
+.vsc-rv-row.is-inserted {
+  border-color: var(--android-accent, #16a34a);
+  background: var(--android-soft, rgba(22, 163, 74, 0.12));
+}
+
+.vsc-rv-pool {
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--bg-elevated, #f8fafc);
+  border: 1.5px dashed var(--border-strong, rgba(15, 23, 42, 0.22));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vsc-vh-chip {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-strong, rgba(15, 23, 42, 0.18));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.72rem;
+}
+
+/* ==========================================================================
+   8. views-compose-interop-phones & 9. views-incremental-migration & 13. Phone
+   ========================================================================== */
+.vsc-phones-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-phone-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.vsc-phone-frame {
+  width: 100%;
+  max-width: 268px;
+  border-radius: 22px;
+  padding: 9px;
+  background: var(--bg-elevated, #f8fafc);
+  border: 2px solid var(--border-strong, rgba(15, 23, 42, 0.28));
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.vsc-phone-frame.is-ios {
+  border-color: rgba(0, 122, 255, 0.45);
+}
+
+.vsc-phone-frame.is-android {
+  border-color: rgba(22, 163, 74, 0.48);
+}
+
+.vsc-phone-notch {
+  width: 58px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border-strong, rgba(15, 23, 42, 0.22));
+  margin: 0 auto 2px;
+}
+
+.vsc-phone-screen {
+  border-radius: 14px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.12));
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.vsc-host-layer {
+  padding: 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-subtle, rgba(15, 23, 42, 0.15));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.vsc-host-layer.is-xml {
+  background: var(--vsc-xml-soft);
+  border-color: rgba(71, 85, 105, 0.36);
+}
+
+.vsc-host-layer.is-compose {
+  background: var(--android-soft, rgba(22, 163, 74, 0.09));
+  border-color: rgba(22, 163, 74, 0.42);
+}
+
+.vsc-host-layer.is-uikit {
+  background: rgba(71, 85, 105, 0.09);
+  border-color: rgba(71, 85, 105, 0.34);
+}
+
+.vsc-host-layer.is-swiftui {
+  background: var(--ios-soft, rgba(0, 122, 255, 0.09));
+  border-color: rgba(0, 122, 255, 0.38);
+}
+
+.vsc-bridge-box {
+  padding: 8px;
+  border-radius: 9px;
+  border: 2px dashed var(--warn-accent, #d97706);
+  background: var(--warn-soft, rgba(217, 119, 6, 0.09));
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: transform 160ms ease, background 160ms ease;
+  min-width: 0;
+}
+
+.vsc-bridge-box.is-pinged {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.22));
+  transform: scale(1.01);
+}
+
+.vsc-embedded-view {
+  padding: 7px 8px;
+  border-radius: 7px;
+  background: var(--bg-surface, #ffffff);
+  border: 1.5px solid var(--android-accent, #16a34a);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.vsc-embedded-view.is-map {
+  border-color: var(--vsc-xml);
+  background: var(--bg-subtle, #f1f5f9);
+}
+
+.vsc-embedded-view.is-swiftui {
+  border-color: var(--ios-accent, #007aff);
+}
+
+/* ==========================================================================
+   9. views-incremental-migration
+   ========================================================================== */
+.vsc-mig-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-mig-block {
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.73rem;
+  font-weight: 650;
+  transition: background 240ms ease, border-color 240ms ease, color 240ms ease;
+  min-width: 0;
+}
+
+.vsc-mig-block.is-xml {
+  background: var(--vsc-xml-soft);
+  border-color: rgba(71, 85, 105, 0.34);
+  color: var(--text-primary, #0f172a);
+}
+
+.vsc-mig-block.is-compose {
+  background: var(--android-soft, rgba(22, 163, 74, 0.14));
+  border-color: var(--android-accent, #16a34a);
+  color: var(--text-primary, #0f172a);
+}
+
+.vsc-mig-vm-anchor {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--android-soft, rgba(22, 163, 74, 0.08));
+  border: 1.5px solid var(--android-accent, #16a34a);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   10. test-gradle-graph
+   ========================================================================== */
+.vsc-build-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-build-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.vsc-build-node {
+  appearance: none;
+  text-align: left;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--bg-surface, #ffffff);
+  border: 1.5px solid var(--border-subtle, rgba(15, 23, 42, 0.13));
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 150ms ease, background 150ms ease;
+  min-width: 0;
+}
+
+.vsc-build-node:hover {
+  border-color: var(--border-strong, rgba(15, 23, 42, 0.3));
+}
+
+.vsc-build-node.is-android-selected {
+  border-color: var(--android-accent, #16a34a);
+  background: var(--android-soft, rgba(22, 163, 74, 0.1));
+}
+
+.vsc-build-node.is-ios-selected {
+  border-color: var(--ios-accent, #007aff);
+  background: var(--ios-soft, rgba(0, 122, 255, 0.1));
+}
+
+/* ==========================================================================
+   11. test-virtual-time
+   ========================================================================== */
+.vsc-clock-track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--bg-subtle, #f1f5f9);
+  border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.12));
+  overflow: hidden;
+  width: 100%;
+}
+
+.vsc-clock-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--android-accent, #16a34a);
+  transition: width 120ms linear;
+}
+
+.vsc-clock-fill.is-real {
+  background: var(--warn-accent, #d97706);
+}
+
+.vsc-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vsc-event-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--bg-elevated, #f8fafc);
+  border: 1px solid var(--border-subtle, rgba(15, 23, 42, 0.1));
+  font-size: 0.76rem;
+  opacity: 0.55;
+  transition: opacity 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.vsc-event-row.is-reached {
+  opacity: 1;
+  border-color: var(--android-accent, #16a34a);
+  background: var(--android-soft, rgba(22, 163, 74, 0.08));
+}
+
+.vsc-event-row.is-cancelled {
+  opacity: 0.85;
+  border-color: var(--warn-accent, #d97706);
+  background: var(--warn-soft, rgba(217, 119, 6, 0.08));
+}
+
+/* ==========================================================================
+   12. test-semantics-tree
+   ========================================================================== */
+.vsc-sem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-sem-card {
+  padding: 10px;
+  border-radius: 11px;
+  background: var(--bg-surface, #ffffff);
+  border: 2px solid var(--border-subtle, rgba(15, 23, 42, 0.14));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 150ms ease, background 150ms ease;
+  cursor: pointer;
+}
+
+.vsc-sem-card.is-hi {
+  border-color: var(--android-accent, #16a34a);
+  background: var(--android-soft, rgba(22, 163, 74, 0.07));
+}
+
+.vsc-sem-leaf {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--bg-elevated, #f8fafc);
+  border: 1.5px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+  min-width: 0;
+}
+
+.vsc-sem-leaf.is-hi {
+  border-color: var(--ios-accent, #007aff);
+  background: var(--ios-soft, rgba(0, 122, 255, 0.1));
+}
+
+.vsc-tree-node {
+  appearance: none;
+  text-align: left;
+  width: 100%;
+  padding: 8px 9px;
+  border-radius: 9px;
+  background: var(--bg-elevated, #f8fafc);
+  border: 1.5px solid var(--border-subtle, rgba(15, 23, 42, 0.12));
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 140ms ease, background 140ms ease;
+  min-width: 0;
+}
+
+.vsc-tree-node.is-hi {
+  border-color: var(--android-accent, #16a34a);
+  background: var(--android-soft, rgba(22, 163, 74, 0.1));
+}
+
+.vsc-tree-children {
+  margin-left: 12px;
+  padding-left: 10px;
+  border-left: 2px solid var(--border-subtle, rgba(15, 23, 42, 0.16));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   13. test-layout-inspector
+   ========================================================================== */
+.vsc-li-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsc-li-node {
+  padding: 8px 9px;
+  border-radius: 9px;
+  background: var(--bg-elevated, #f8fafc);
+  border: 2px solid var(--border-subtle, rgba(15, 23, 42, 0.14));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 180ms ease, background 180ms ease;
+  min-width: 0;
+}
+
+.vsc-li-node.is-recomp {
+  border-color: var(--vsc-orange);
+  background: var(--vsc-orange-soft);
+}
+
+.vsc-li-node.is-skip {
+  border-color: var(--vsc-teal);
+  background: var(--vsc-teal-soft);
+}
+
+.vsc-li-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vsc-li-counts {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.69rem;
+  font-weight: 750;
+}
+
+.vsc-count-recomp {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--vsc-orange-soft);
+  color: var(--vsc-orange);
+  border: 1px solid rgba(234, 88, 12, 0.35);
+}
+
+.vsc-count-skip {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--vsc-teal-soft);
+  color: var(--vsc-teal);
+  border: 1px solid rgba(13, 148, 136, 0.35);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Mobile-first 375px zero horizontal overflow)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .vsc-di-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vsc-rv-grid,
+  .vsc-phones-pair,
+  .vsc-mig-layout,
+  .vsc-build-grid,
+  .vsc-sem-grid,
+  .vsc-li-layout,
+  .vsc-dual-life {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vsc-phone-frame {
+    max-width: 100%;
+  }
+
+  .vsc-steps-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vsc-udf-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vsc-udf-rail {
+    flex-direction: row;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 8px;
+  }
+
+  .vsc-udf-rail-text {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+}
+
+.vsc-strategy-btn {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  text-align: left;
+  row-gap: 4px;
+  column-gap: 6px;
+  max-width: 100%;
+}
+
+.vsc-strategy-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.vsc-strategy-symbol {
+  font-family: var(--font-kotlin, 'JetBrains Mono', ui-monospace, Menlo, monospace);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.14);
+  color: inherit;
+  overflow-wrap: normal;
+  word-break: normal;
+  max-width: 100%;
+}
+
+.vsc-btn-danger .vsc-strategy-symbol {
+  background: rgba(220, 38, 38, 0.12);
+}
+
+@media (max-width: 420px) {
+  .vsc-timeline-axis {
+    gap: 2px;
+  }
+
+  .vsc-axis-stop {
+    font-size: 0.61rem;
+  }
+
+  .vsc-metric-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vsc-seg-btn,
+  .vsc-btn {
+    font-size: 0.74rem;
+    padding: 6px 9px;
+  }
+
+  .vsc-strategy-symbol {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vsc-life-card.is-leaking {
+    animation: none;
+  }
+
+  .vsc-scene * {
+    transition: none !important;
+  }
+}

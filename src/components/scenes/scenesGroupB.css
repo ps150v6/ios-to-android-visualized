@@ -1,0 +1,1481 @@
+/* ============================================================================
+   Scenes Group B (Decks 4–6: State & Recomposition, Coroutines & Flow,
+   Navigation & Back Stack) — Self-contained .vsb-* styles
+   Mobile-first, zero horizontal overflow, authentic SF Mono / JetBrains Mono
+   ============================================================================ */
+
+.vsb-scene,
+.vsb-scene * {
+  box-sizing: border-box;
+}
+
+.vsb-scene {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Inter', sans-serif);
+  color: var(--text-primary, #0f172a);
+  overflow-x: hidden;
+}
+
+/* Authentic IDE Font Utilities */
+.vsb-ios-code {
+  font-family: var(--font-swift, 'SF Mono', ui-monospace, Menlo, monospace);
+  font-feature-settings: 'liga' 0;
+}
+
+.vsb-and-code {
+  font-family: var(--font-kotlin, 'JetBrains Mono', ui-monospace, Menlo, monospace);
+  font-feature-settings: 'liga' 0;
+}
+
+/* Badges & Pills */
+.vsb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vsb-pill-ios {
+  background: var(--ios-soft, rgba(0, 122, 255, 0.12));
+  color: var(--ios-accent, #007aff);
+  border: 1px solid color-mix(in srgb, var(--ios-accent, #007aff) 24%, transparent);
+}
+
+.vsb-pill-and {
+  background: var(--android-soft, rgba(13, 148, 136, 0.12));
+  color: var(--android-accent, #0d9488);
+  border: 1px solid color-mix(in srgb, var(--android-accent, #0d9488) 26%, transparent);
+}
+
+.vsb-pill-warn {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.12));
+  color: var(--warn-accent, #d97706);
+  border: 1px solid color-mix(in srgb, var(--warn-accent, #d97706) 28%, transparent);
+}
+
+.vsb-pill-danger {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.12));
+  color: var(--danger-accent, #dc2626);
+  border: 1px solid color-mix(in srgb, var(--danger-accent, #dc2626) 28%, transparent);
+}
+
+.vsb-pill-neutral {
+  background: var(--bg-subtle, #f1f5f9);
+  color: var(--text-secondary, #475569);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+}
+
+/* Control Bars & Interactive Buttons */
+.vsb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsb-controls-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsb-btn-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg-subtle, #f1f5f9);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  max-width: 100%;
+}
+
+.vsb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong, #cbd5e1);
+  background: var(--bg-elevated, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Inter', sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 110ms ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vsb-btn:hover:not(:disabled) {
+  border-color: var(--text-muted, #64748b);
+  background: var(--bg-subtle, #f1f5f9);
+}
+
+.vsb-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.vsb-btn:focus-visible {
+  outline: 2px solid var(--android-accent, #0d9488);
+  outline-offset: 2px;
+}
+
+.vsb-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vsb-btn-primary {
+  background: var(--android-accent, #0d9488);
+  border-color: var(--android-accent, #0d9488);
+  color: #ffffff;
+}
+
+.vsb-btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--android-accent, #0d9488) 88%, #000000);
+  border-color: color-mix(in srgb, var(--android-accent, #0d9488) 88%, #000000);
+  color: #ffffff;
+}
+
+.vsb-btn-ios {
+  background: var(--ios-accent, #007aff);
+  border-color: var(--ios-accent, #007aff);
+  color: #ffffff;
+}
+
+.vsb-btn-ios:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ios-accent, #007aff) 88%, #000000);
+  border-color: color-mix(in srgb, var(--ios-accent, #007aff) 88%, #000000);
+  color: #ffffff;
+}
+
+.vsb-btn-danger {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.12));
+  border-color: color-mix(in srgb, var(--danger-accent, #dc2626) 45%, transparent);
+  color: var(--danger-accent, #dc2626);
+}
+
+.vsb-btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger-accent, #dc2626) 18%, transparent);
+  border-color: var(--danger-accent, #dc2626);
+}
+
+.vsb-btn-warn {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.12));
+  border-color: color-mix(in srgb, var(--warn-accent, #d97706) 45%, transparent);
+  color: var(--warn-accent, #d97706);
+}
+
+.vsb-btn-warn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--warn-accent, #d97706) 20%, transparent);
+  border-color: var(--warn-accent, #d97706);
+}
+
+.vsb-seg {
+  min-height: 28px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary, #475569);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 140ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.vsb-seg:hover {
+  color: var(--text-primary, #0f172a);
+}
+
+.vsb-seg.is-active {
+  background: var(--bg-elevated, #ffffff);
+  color: var(--text-primary, #0f172a);
+  border-color: var(--border-subtle, #e2e8f0);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.vsb-seg.is-active-and {
+  background: var(--android-soft, rgba(13, 148, 136, 0.14));
+  color: var(--android-accent, #0d9488);
+  border-color: color-mix(in srgb, var(--android-accent, #0d9488) 35%, transparent);
+}
+
+.vsb-seg.is-active-danger {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.14));
+  color: var(--danger-accent, #dc2626);
+  border-color: color-mix(in srgb, var(--danger-accent, #dc2626) 35%, transparent);
+}
+
+.vsb-seg.is-active-warn {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.14));
+  color: var(--warn-accent, #d97706);
+  border-color: color-mix(in srgb, var(--warn-accent, #d97706) 35%, transparent);
+}
+
+/* Panels & Layouts */
+.vsb-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsb-grid-asymmetric {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsb-card {
+  background: var(--bg-elevated, #ffffff);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.vsb-card-subtle {
+  background: var(--bg-subtle, #f8fafc);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 10px;
+  padding: 10px;
+  min-width: 0;
+}
+
+.vsb-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vsb-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-primary, #0f172a);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vsb-caption-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg-subtle, #f1f5f9);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary, #475569);
+}
+
+.vsb-caption-bar strong {
+  color: var(--text-primary, #0f172a);
+}
+
+.vsb-caption-bar.is-warn {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.1));
+  border-color: color-mix(in srgb, var(--warn-accent, #d97706) 30%, transparent);
+  color: var(--text-primary, #0f172a);
+}
+
+.vsb-caption-bar.is-danger {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.1));
+  border-color: color-mix(in srgb, var(--danger-accent, #dc2626) 30%, transparent);
+  color: var(--text-primary, #0f172a);
+}
+
+.vsb-caption-bar.is-and {
+  background: var(--android-soft, rgba(13, 148, 136, 0.1));
+  border-color: color-mix(in srgb, var(--android-accent, #0d9488) 30%, transparent);
+  color: var(--text-primary, #0f172a);
+}
+
+.vsb-muted {
+  color: var(--text-muted, #64748b);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+/* ============================================================================
+   Scene 1: state-udf-loop
+   ============================================================================ */
+.vsb-udf-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.vsb-udf-loop-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-elevated, #ffffff);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+}
+
+.vsb-udf-ring {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr);
+  grid-template-rows: auto 26px auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.vsb-udf-node {
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-subtle, #f8fafc);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  min-width: 0;
+}
+
+.vsb-udf-node.is-active {
+  border-color: var(--android-accent, #0d9488);
+  background: var(--android-soft, rgba(13, 148, 136, 0.11));
+  transform: translateY(-1px);
+}
+
+.vsb-udf-node.is-event.is-active {
+  border-color: var(--warn-accent, #d97706);
+  background: var(--warn-soft, rgba(217, 119, 6, 0.11));
+}
+
+.vsb-udf-step-num {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #64748b);
+  margin-bottom: 2px;
+}
+
+.vsb-udf-node-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+  word-break: break-word;
+}
+
+.vsb-udf-node-sub {
+  font-size: 11px;
+  color: var(--text-secondary, #475569);
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+.vsb-udf-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted, #94a3b8);
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.vsb-udf-arrow.is-lit {
+  color: var(--android-accent, #0d9488);
+  transform: scale(1.18);
+}
+
+.vsb-udf-arrow.is-lit-warn {
+  color: var(--warn-accent, #d97706);
+  transform: scale(1.18);
+}
+
+.vsb-like-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-subtle, #f1f5f9);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+}
+
+.vsb-like-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--border-strong, #cbd5e1);
+  background: var(--bg-elevated, #ffffff);
+  color: var(--text-primary, #0f172a);
+  transition: all 180ms ease;
+}
+
+.vsb-like-chip.is-liked {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.12));
+  border-color: color-mix(in srgb, var(--danger-accent, #dc2626) 40%, transparent);
+  color: var(--danger-accent, #dc2626);
+}
+
+/* ============================================================================
+   Scene 2: state-hoisting-flow
+   ============================================================================ */
+.vsb-hoist-box {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-subtle, #f8fafc);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.vsb-hoist-box.is-pulse-and {
+  border-color: var(--android-accent, #0d9488);
+  background: var(--android-soft, rgba(13, 148, 136, 0.1));
+}
+
+.vsb-hoist-box.is-pulse-ios {
+  border-color: var(--ios-accent, #007aff);
+  background: var(--ios-soft, rgba(0, 122, 255, 0.1));
+}
+
+.vsb-hoist-conduits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  padding: 2px 4px;
+}
+
+.vsb-conduit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px dashed var(--border-strong, #cbd5e1);
+  color: var(--text-secondary, #475569);
+  background: var(--bg-elevated, #ffffff);
+  transition: all 180ms ease;
+}
+
+.vsb-conduit.is-down {
+  border-style: solid;
+  border-color: var(--android-accent, #0d9488);
+  background: var(--android-soft, rgba(13, 148, 136, 0.12));
+  color: var(--android-accent, #0d9488);
+}
+
+.vsb-conduit.is-up {
+  border-style: solid;
+  border-color: var(--warn-accent, #d97706);
+  background: var(--warn-soft, rgba(217, 119, 6, 0.12));
+  color: var(--warn-accent, #d97706);
+}
+
+.vsb-conduit.is-bidi {
+  border-style: solid;
+  border-color: var(--ios-accent, #007aff);
+  background: var(--ios-soft, rgba(0, 122, 255, 0.11));
+  color: var(--ios-accent, #007aff);
+}
+
+.vsb-input {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong, #cbd5e1);
+  background: var(--bg-elevated, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-size: 13px;
+  font-family: var(--font-sans, sans-serif);
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.vsb-input:focus {
+  border-color: var(--android-accent, #0d9488);
+}
+
+.vsb-siblings-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* ============================================================================
+   Scene 3: state-recomposition-tree
+   ============================================================================ */
+.vsb-tree-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.vsb-tree-node {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-subtle, #f8fafc);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 220ms ease, background-color 220ms ease, transform 180ms ease;
+  min-width: 0;
+}
+
+.vsb-tree-node.is-recomposed {
+  border-color: var(--warn-accent, #d97706);
+  background: var(--warn-soft, rgba(217, 119, 6, 0.13));
+  animation: vsb-flash-amber 520ms ease;
+}
+
+.vsb-tree-node.is-skipped {
+  border-color: var(--android-accent, #0d9488);
+  background: var(--android-soft, rgba(13, 148, 136, 0.11));
+  animation: vsb-flash-green 520ms ease;
+}
+
+.vsb-tree-node.is-ios-diff {
+  border-color: var(--ios-accent, #007aff);
+  background: var(--ios-soft, rgba(0, 122, 255, 0.1));
+}
+
+.vsb-tree-stem {
+  width: 2px;
+  height: 12px;
+  background: var(--border-strong, #cbd5e1);
+}
+
+.vsb-tree-children {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  position: relative;
+}
+
+.vsb-node-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.vsb-node-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+}
+
+@keyframes vsb-flash-amber {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+@keyframes vsb-flash-green {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================================================
+   Scene 4: state-side-effects
+   ============================================================================ */
+.vsb-timeline-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vsb-track-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.vsb-track-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary, #475569);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vsb-track-bar-bg {
+  position: relative;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--bg-subtle, #f1f5f9);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.vsb-track-fill {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: width 320ms ease, background-color 200ms ease;
+}
+
+.vsb-track-fill.is-running {
+  background: var(--android-soft, rgba(13, 148, 136, 0.22));
+  color: var(--android-accent, #0d9488);
+  border-right: 2px solid var(--android-accent, #0d9488);
+}
+
+.vsb-track-fill.is-done {
+  background: color-mix(in srgb, var(--android-accent, #0d9488) 18%, transparent);
+  color: var(--android-accent, #0d9488);
+}
+
+.vsb-track-fill.is-cancelled {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.16));
+  color: var(--danger-accent, #dc2626);
+  border-right: 2px dashed var(--danger-accent, #dc2626);
+}
+
+/* ============================================================================
+   Scene 5: coroutines-suspend-timeline
+   ============================================================================ */
+.vsb-lane {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--bg-subtle, #f8fafc);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+}
+
+.vsb-frames-strip {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+}
+
+.vsb-frame-cell {
+  height: 28px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-elevated, #ffffff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted, #64748b);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.vsb-frame-cell.is-ok {
+  background: var(--android-soft, rgba(13, 148, 136, 0.16));
+  border-color: color-mix(in srgb, var(--android-accent, #0d9488) 40%, transparent);
+  color: var(--android-accent, #0d9488);
+}
+
+.vsb-frame-cell.is-blocked {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.18));
+  border-color: color-mix(in srgb, var(--danger-accent, #dc2626) 45%, transparent);
+  color: var(--danger-accent, #dc2626);
+}
+
+.vsb-frame-cell.is-suspend-mark {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.18));
+  border-color: var(--warn-accent, #d97706);
+  color: var(--warn-accent, #d97706);
+}
+
+.vsb-frame-cell.is-head {
+  transform: scaleY(1.12);
+  box-shadow: 0 0 0 1.5px var(--text-primary, #0f172a);
+}
+
+.vsb-ui-pulse-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--android-accent, #0d9488);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.vsb-ui-pulse-dot.is-frozen {
+  background: var(--danger-accent, #dc2626);
+}
+
+/* ============================================================================
+   Scene 6: coroutines-dispatchers
+   ============================================================================ */
+.vsb-highway {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vsb-highway-lane {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-elevated, #ffffff);
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.vsb-highway-lane.is-active {
+  border-color: var(--android-accent, #0d9488);
+  background: var(--android-soft, rgba(13, 148, 136, 0.08));
+}
+
+.vsb-highway-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.vsb-slot {
+  min-height: 36px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  border: 1px dashed var(--border-subtle, #e2e8f0);
+  background: var(--bg-subtle, #f8fafc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted, #94a3b8);
+  transition: all 200ms ease;
+}
+
+.vsb-slot.is-packet {
+  border-style: solid;
+  border-color: var(--android-accent, #0d9488);
+  background: var(--android-accent, #0d9488);
+  color: #ffffff;
+  transform: scale(1.03);
+}
+
+.vsb-slot.is-visited {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--android-accent, #0d9488) 40%, transparent);
+  background: var(--android-soft, rgba(13, 148, 136, 0.14));
+  color: var(--android-accent, #0d9488);
+}
+
+/* ============================================================================
+   Scene 7: coroutines-scope-tree
+   ============================================================================ */
+.vsb-scope-children {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.vsb-scope-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.vsb-job-node {
+  width: 100%;
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-elevated, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 200ms ease;
+  min-width: 0;
+}
+
+.vsb-job-node.is-running {
+  border-color: color-mix(in srgb, var(--android-accent, #0d9488) 45%, transparent);
+  background: var(--android-soft, rgba(13, 148, 136, 0.08));
+}
+
+.vsb-job-node.is-failed {
+  border-color: var(--danger-accent, #dc2626);
+  background: var(--danger-soft, rgba(220, 38, 38, 0.13));
+}
+
+.vsb-job-node.is-cancelled {
+  border-color: var(--warn-accent, #d97706);
+  background: var(--warn-soft, rgba(217, 119, 6, 0.12));
+  opacity: 0.88;
+}
+
+/* ============================================================================
+   Scene 8: coroutines-flow-lifecycle
+   ============================================================================ */
+.vsb-lifecycle-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.vsb-lc-state {
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-subtle, #f1f5f9);
+  color: var(--text-muted, #64748b);
+  transition: all 180ms ease;
+}
+
+.vsb-lc-state.is-current-fg {
+  background: var(--android-soft, rgba(13, 148, 136, 0.15));
+  border-color: var(--android-accent, #0d9488);
+  color: var(--android-accent, #0d9488);
+}
+
+.vsb-lc-state.is-current-bg {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.15));
+  border-color: var(--warn-accent, #d97706);
+  color: var(--warn-accent, #d97706);
+}
+
+.vsb-stream-pipe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.vsb-pipe-channel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle, #f1f5f9);
+  border: 1.5px solid var(--border-subtle, #e2e8f0);
+  min-height: 36px;
+  position: relative;
+}
+
+.vsb-pipe-channel.is-paused {
+  border-style: dashed;
+  border-color: var(--android-accent, #0d9488);
+}
+
+.vsb-pipe-channel.is-leaking {
+  border-color: var(--danger-accent, #dc2626);
+  background: var(--danger-soft, rgba(220, 38, 38, 0.1));
+}
+
+.vsb-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--border-strong, #cbd5e1);
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.vsb-dot.is-lit-ok {
+  background: var(--android-accent, #0d9488);
+  transform: scale(1.25);
+}
+
+.vsb-dot.is-lit-danger {
+  background: var(--danger-accent, #dc2626);
+  transform: scale(1.25);
+}
+
+/* ============================================================================
+   Deck 6 Miniature Phone Frames (Scenes 9, 10, 11)
+   ============================================================================ */
+.vsb-phones-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vsb-phone-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.vsb-phone {
+  width: 100%;
+  max-width: 248px;
+  min-width: 0;
+  border-radius: 24px;
+  border: 2px solid var(--border-strong, #cbd5e1);
+  background: var(--bg-elevated, #ffffff);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  position: relative;
+}
+
+.vsb-phone-ios {
+  border-color: color-mix(in srgb, var(--ios-accent, #007aff) 38%, var(--border-strong, #cbd5e1));
+}
+
+.vsb-phone-and {
+  border-color: color-mix(in srgb, var(--android-accent, #0d9488) 42%, var(--border-strong, #cbd5e1));
+}
+
+.vsb-phone-status {
+  height: 22px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text-muted, #64748b);
+  background: var(--bg-subtle, #f8fafc);
+  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
+  position: relative;
+}
+
+.vsb-dynamic-island {
+  width: 44px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--text-primary, #0f172a);
+  opacity: 0.85;
+}
+
+.vsb-punch-hole {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--text-primary, #0f172a);
+  opacity: 0.78;
+}
+
+.vsb-phone-screen {
+  position: relative;
+  height: 204px;
+  background: var(--bg-surface, #ffffff);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.vsb-phone-screen-tall {
+  height: 232px;
+}
+
+.vsb-appbar {
+  height: 36px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-bottom: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-elevated, #ffffff);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+  flex-shrink: 0;
+}
+
+.vsb-appbar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.vsb-appbar-back.is-ios {
+  color: var(--ios-accent, #007aff);
+}
+
+.vsb-appbar-back.is-and {
+  color: var(--text-primary, #0f172a);
+}
+
+.vsb-screen-body {
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  animation: vsb-screen-enter 220ms ease;
+  overflow: hidden;
+}
+
+@keyframes vsb-screen-enter {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.vsb-phone-footer {
+  height: 28px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-subtle, #f8fafc);
+  border-top: 1px solid var(--border-subtle, #e2e8f0);
+  flex-shrink: 0;
+}
+
+.vsb-home-bar {
+  width: 66px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--text-muted, #94a3b8);
+  opacity: 0.65;
+}
+
+.vsb-and-navbar {
+  height: 34px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-subtle, #f1f5f9);
+  border-top: 1px solid var(--border-subtle, #e2e8f0);
+  flex-shrink: 0;
+}
+
+.vsb-sys-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--android-accent, #0d9488);
+  background: var(--android-soft, rgba(13, 148, 136, 0.14));
+  color: var(--android-accent, #0d9488);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 110ms ease, background-color 150ms ease;
+}
+
+.vsb-sys-back-btn:hover {
+  background: color-mix(in srgb, var(--android-accent, #0d9488) 22%, transparent);
+}
+
+.vsb-sys-back-btn:active {
+  transform: scale(0.95);
+}
+
+/* Overlays inside phones: Scrim, Sheets, Alert Dialog */
+.vsb-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 5;
+  animation: vsb-fade-in 180ms ease;
+}
+
+.vsb-scrim.is-center {
+  align-items: center;
+  padding: 12px;
+}
+
+.vsb-sheet {
+  width: 100%;
+  background: var(--bg-elevated, #ffffff);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  border-top: 1px solid var(--border-strong, #cbd5e1);
+  padding: 8px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: height 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
+}
+
+.vsb-sheet.is-half {
+  height: 54%;
+}
+
+.vsb-sheet.is-full {
+  height: 88%;
+}
+
+.vsb-sheet-handle {
+  width: 34px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong, #cbd5e1);
+  margin: 0 auto 2px;
+}
+
+.vsb-dialog {
+  width: 100%;
+  max-width: 210px;
+  background: var(--bg-elevated, #ffffff);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  animation: vsb-pop-in 180ms ease;
+}
+
+.vsb-dialog-ios {
+  text-align: center;
+  border-radius: 13px;
+}
+
+.vsb-dialog-and {
+  text-align: left;
+  border-radius: 20px;
+}
+
+.vsb-dialog-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-top: 2px;
+}
+
+.vsb-dialog-ios .vsb-dialog-actions {
+  justify-content: center;
+  border-top: 1px solid var(--border-subtle, #e2e8f0);
+  padding-top: 7px;
+}
+
+.vsb-mini-btn {
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-subtle, #f1f5f9);
+  color: var(--text-primary, #0f172a);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vsb-mini-btn.is-danger {
+  color: var(--danger-accent, #dc2626);
+  background: var(--danger-soft, rgba(220, 38, 38, 0.1));
+  border-color: color-mix(in srgb, var(--danger-accent, #dc2626) 30%, transparent);
+}
+
+.vsb-mini-btn.is-and {
+  color: #ffffff;
+  background: var(--android-accent, #0d9488);
+  border-color: var(--android-accent, #0d9488);
+}
+
+.vsb-mini-btn.is-ios {
+  color: var(--ios-accent, #007aff);
+  background: var(--ios-soft, rgba(0, 122, 255, 0.1));
+  border-color: color-mix(in srgb, var(--ios-accent, #007aff) 30%, transparent);
+}
+
+@keyframes vsb-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes vsb-pop-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Back Stack Tray */
+.vsb-stack-tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--bg-subtle, #f8fafc);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+}
+
+.vsb-stack-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong, #cbd5e1);
+  background: var(--bg-elevated, #ffffff);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary, #475569);
+}
+
+.vsb-stack-chip.is-top {
+  border-color: var(--android-accent, #0d9488);
+  background: var(--android-soft, rgba(13, 148, 136, 0.13));
+  color: var(--android-accent, #0d9488);
+}
+
+/* Scene 10 edge-swipe cue */
+.vsb-edge-pill {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 5px 6px 3px;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  background: var(--android-accent, #0d9488);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+}
+
+/* ============================================================================
+   Scene 12: nav-deeplink-routing
+   ============================================================================ */
+.vsb-uri-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-elevated, #ffffff);
+  border: 1.5px solid var(--border-strong, #cbd5e1);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.vsb-pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vsb-pipe-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--bg-subtle, #f8fafc);
+  transition: all 180ms ease;
+}
+
+.vsb-pipe-step.is-active-ios {
+  border-color: var(--ios-accent, #007aff);
+  background: var(--ios-soft, rgba(0, 122, 255, 0.11));
+}
+
+.vsb-pipe-step.is-active-and {
+  border-color: var(--android-accent, #0d9488);
+  background: var(--android-soft, rgba(13, 148, 136, 0.11));
+}
+
+.vsb-pipe-step.is-done {
+  border-color: color-mix(in srgb, var(--android-accent, #0d9488) 38%, transparent);
+}
+
+.vsb-pipe-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--bg-elevated, #ffffff);
+  border: 1px solid var(--border-strong, #cbd5e1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: var(--text-secondary, #475569);
+}
+
+.vsb-pipe-step.is-active-ios .vsb-pipe-badge {
+  background: var(--ios-accent, #007aff);
+  border-color: var(--ios-accent, #007aff);
+  color: #ffffff;
+}
+
+.vsb-pipe-step.is-active-and .vsb-pipe-badge {
+  background: var(--android-accent, #0d9488);
+  border-color: var(--android-accent, #0d9488);
+  color: #ffffff;
+}
+
+/* ============================================================================
+   Responsive Mobile-First Breakpoints (Zero Overflow down to 320–375px!)
+   ============================================================================ */
+@media (max-width: 640px) {
+  .vsb-grid-2,
+  .vsb-grid-asymmetric,
+  .vsb-udf-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vsb-highway-lane {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .vsb-scope-children {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vsb-stream-pipe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vsb-phones-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+@media (max-width: 460px) {
+  .vsb-phones-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vsb-phone {
+    max-width: 280px;
+  }
+
+  .vsb-tree-children,
+  .vsb-siblings-row,
+  .vsb-hoist-conduits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vsb-track-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .vsb-highway-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vsb-frames-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .vsb-udf-ring {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .vsb-udf-arrow {
+    transform: rotate(90deg);
+    height: 16px;
+  }
+}
+
+/* Dark-mode high-contrast ink on bright accent surfaces */
+[data-theme='dark'] .vsb-btn-primary,
+[data-theme='dark'] .vsb-btn-primary:hover:not(:disabled),
+[data-theme='dark'] .vsb-slot.is-packet,
+[data-theme='dark'] .vsb-mini-btn.is-and,
+[data-theme='dark'] .vsb-pipe-step.is-active-and .vsb-pipe-badge,
+[data-theme='dark'] .vsb-edge-pill {
+  color: #072212;
+}
+
+[data-theme='dark'] .vsb-btn-ios,
+[data-theme='dark'] .vsb-btn-ios:hover:not(:disabled),
+[data-theme='dark'] .vsb-pipe-step.is-active-ios .vsb-pipe-badge {
+  color: #051629;
+}
+

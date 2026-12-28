@@ -1,0 +1,1015 @@
+/* ==========================================================================
+   Shared Visual Stage & Miniature Phone Kit — Website 2: iOS → Android Visualized
+   Calm Brilliant.org / Apple HIG aesthetic. Zero horizontal overflow at 375px.
+   ========================================================================== */
+
+.vs-stage {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Inter', sans-serif);
+  color: var(--text-primary, #111827);
+}
+
+.vs-stage *,
+.vs-stage *::before,
+.vs-stage *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Authentic IDE Typography Helpers ---------- */
+
+.vs-ios-code {
+  font-family: var(--font-swift, 'SF Mono', ui-monospace, Menlo, Monaco, 'Cascadia Mono', monospace);
+  font-size: 0.78rem;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.vs-android-code {
+  font-family: var(--font-kotlin, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 0.78rem;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Semantic Chips & Badges ---------- */
+
+.vs-ios-chip,
+.vs-android-chip,
+.vs-warn-chip,
+.vs-danger-chip,
+.vs-neutral-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.3;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.vs-ios-chip {
+  font-family: var(--font-swift, 'SF Mono', ui-monospace, Menlo, monospace);
+  color: var(--ios-accent, #0071e3);
+  background: var(--ios-soft, rgba(0, 113, 227, 0.1));
+}
+
+.vs-android-chip {
+  font-family: var(--font-kotlin, 'JetBrains Mono', ui-monospace, monospace);
+  color: var(--android-accent, #1e8e3e);
+  background: var(--android-soft, rgba(30, 142, 62, 0.1));
+}
+
+.vs-warn-chip {
+  color: var(--warn-accent, #d97706);
+  background: var(--warn-soft, rgba(217, 119, 6, 0.12));
+}
+
+.vs-danger-chip {
+  color: var(--danger-accent, #dc2626);
+  background: var(--danger-soft, rgba(220, 38, 38, 0.1));
+}
+
+.vs-neutral-chip {
+  color: var(--text-secondary, #4b5563);
+  background: var(--bg-subtle, #f3f4f6);
+}
+
+/* ---------- Controls & Tactile Pill Buttons ---------- */
+
+.vs-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vs-controls-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vs-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong, #d1d5db);
+  background: var(--bg-elevated, #ffffff);
+  color: var(--text-primary, #111827);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+  user-select: none;
+  max-width: 100%;
+  text-align: center;
+}
+
+.vs-pill-btn:hover:not(:disabled) {
+  background: var(--bg-subtle, #f3f4f6);
+  border-color: var(--text-muted, #9ca3af);
+}
+
+.vs-pill-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.vs-pill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vs-pill-btn--primary {
+  background: var(--text-primary, #111827);
+  color: var(--bg-surface, #ffffff);
+  border-color: var(--text-primary, #111827);
+}
+
+.vs-pill-btn--primary:hover:not(:disabled) {
+  background: var(--text-secondary, #374151);
+  border-color: var(--text-secondary, #374151);
+}
+
+.vs-pill-btn--ios {
+  background: var(--ios-soft, rgba(0, 113, 227, 0.1));
+  color: var(--ios-accent, #0071e3);
+  border-color: var(--ios-accent, #0071e3);
+}
+
+.vs-pill-btn--android {
+  background: var(--android-soft, rgba(30, 142, 62, 0.12));
+  color: var(--android-accent, #1e8e3e);
+  border-color: var(--android-accent, #1e8e3e);
+}
+
+.vs-pill-btn--warn {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.14));
+  color: var(--warn-accent, #d97706);
+  border-color: var(--warn-accent, #d97706);
+}
+
+.vs-pill-btn--danger {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.12));
+  color: var(--danger-accent, #dc2626);
+  border-color: var(--danger-accent, #dc2626);
+}
+
+.vs-pill-btn--active {
+  background: var(--android-soft, rgba(30, 142, 62, 0.12));
+  color: var(--android-accent, #1e8e3e);
+  border-color: var(--android-accent, #1e8e3e);
+}
+
+.vs-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--bg-subtle, #f3f4f6);
+  border: 1px solid var(--border-subtle, #e5e7eb);
+  max-width: 100%;
+}
+
+.vs-segmented-item {
+  min-height: 34px;
+  padding: 5px 11px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary, #4b5563);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.vs-segmented-item--active {
+  background: var(--bg-elevated, #ffffff);
+  color: var(--text-primary, #111827);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Cards, Panels & Two-Column Grids ---------- */
+
+.vs-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vs-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.vs-panel {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, #e5e7eb);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.vs-panel--ios {
+  border-top: 3px solid var(--ios-accent, #0071e3);
+}
+
+.vs-panel--android {
+  border-top: 3px solid var(--android-accent, #1e8e3e);
+}
+
+.vs-panel--warn {
+  border-color: var(--warn-accent, #d97706);
+  background: var(--warn-soft, rgba(217, 119, 6, 0.08));
+}
+
+.vs-panel--danger {
+  border-color: var(--danger-accent, #dc2626);
+  background: var(--danger-soft, rgba(220, 38, 38, 0.06));
+}
+
+.vs-panel--safe {
+  border-color: var(--android-accent, #1e8e3e);
+  background: var(--android-soft, rgba(30, 142, 62, 0.06));
+}
+
+.vs-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vs-panel-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary, #111827);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vs-caption-strip {
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--bg-subtle, #f3f4f6);
+  border: 1px solid var(--border-subtle, #e5e7eb);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-secondary, #4b5563);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.vs-caption-strip--warn {
+  background: var(--warn-soft, rgba(217, 119, 6, 0.1));
+  border-color: rgba(217, 119, 6, 0.3);
+  color: var(--text-primary, #111827);
+}
+
+.vs-caption-strip--danger {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.09));
+  border-color: rgba(220, 38, 38, 0.3);
+  color: var(--text-primary, #111827);
+}
+
+.vs-caption-strip--safe {
+  background: var(--android-soft, rgba(30, 142, 62, 0.09));
+  border-color: rgba(30, 142, 62, 0.28);
+  color: var(--text-primary, #111827);
+}
+
+/* ---------- Miniature Dual Phone Frames ---------- */
+
+.vs-dual-phones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  align-items: start;
+}
+
+.vs-phone-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+.vs-phone-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  width: 100%;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary, #4b5563);
+}
+
+.vs-phone {
+  width: 100%;
+  max-width: 268px;
+  min-height: 318px;
+  background: var(--bg-surface, #ffffff);
+  border: 3px solid var(--text-primary, #1f2937);
+  border-radius: 30px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+  transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    min-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    transform 0.25s ease;
+}
+
+.vs-phone--ios {
+  border-color: #1c1c1e;
+}
+
+.vs-phone--android {
+  border-color: #202124;
+  border-radius: 26px;
+}
+
+.vs-phone--landscape {
+  max-width: 340px;
+  min-height: 214px;
+  border-radius: 24px;
+  animation: vs-rotate-snap 0.35s ease;
+}
+
+.vs-phone-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-subtle, #f8fafc);
+  border-radius: 21px;
+  overflow: hidden;
+  position: relative;
+  min-height: 0;
+}
+
+.vs-phone--landscape .vs-phone-screen {
+  border-radius: 16px;
+}
+
+.vs-phone-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-secondary, #4b5563);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.vs-ios-island {
+  width: 54px;
+  height: 13px;
+  border-radius: 999px;
+  background: #111113;
+  margin: 0 auto;
+}
+
+.vs-android-punch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #111113;
+  margin: 0 auto;
+}
+
+.vs-phone-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  gap: 8px;
+  min-height: 0;
+  position: relative;
+}
+
+.vs-phone-homebar {
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vs-phone-homebar::after {
+  content: '';
+  width: 68px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong, #cbd5e1);
+}
+
+.vs-phone--android .vs-phone-homebar::after {
+  width: 54px;
+  height: 3px;
+}
+
+/* ---------- Timeline & Stepper Bar ---------- */
+
+.vs-step-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.vs-step-dot {
+  flex: 1 1 82px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, #e5e7eb);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-secondary, #4b5563);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.16s ease;
+}
+
+.vs-step-dot:hover {
+  border-color: var(--border-strong, #cbd5e1);
+  color: var(--text-primary, #111827);
+}
+
+.vs-step-dot--active {
+  background: var(--text-primary, #111827);
+  color: var(--bg-surface, #ffffff);
+  border-color: var(--text-primary, #111827);
+}
+
+.vs-step-dot--done {
+  background: var(--android-soft, rgba(30, 142, 62, 0.1));
+  color: var(--android-accent, #1e8e3e);
+  border-color: rgba(30, 142, 62, 0.35);
+}
+
+.vs-timeline {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.vs-timeline-node {
+  padding: 8px 6px;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle, #e5e7eb);
+  background: var(--bg-surface, #ffffff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  min-height: 54px;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  cursor: pointer;
+}
+
+.vs-timeline-node--ios-active {
+  border-color: var(--ios-accent, #0071e3);
+  background: var(--ios-soft, rgba(0, 113, 227, 0.12));
+  color: var(--ios-accent, #0071e3);
+  transform: translateY(-2px);
+}
+
+.vs-timeline-node--android-active {
+  border-color: var(--android-accent, #1e8e3e);
+  background: var(--android-soft, rgba(30, 142, 62, 0.12));
+  color: var(--android-accent, #1e8e3e);
+  transform: translateY(-2px);
+}
+
+.vs-timeline-node--visited {
+  opacity: 0.78;
+  background: var(--bg-subtle, #f3f4f6);
+}
+
+/* ---------- Memory Boxes & Node Graphs (Deck 1) ---------- */
+
+.vs-mem-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) auto minmax(0, 1.15fr);
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}
+
+.vs-mem-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vs-mem-heading {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted, #6b7280);
+}
+
+.vs-mem-box {
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong, #d1d5db);
+  background: var(--bg-elevated, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all 0.22s ease;
+  min-width: 0;
+}
+
+.vs-mem-box--highlight {
+  border-color: var(--ios-accent, #0071e3);
+  background: var(--ios-soft, rgba(0, 113, 227, 0.09));
+}
+
+.vs-mem-box--android {
+  border-color: var(--android-accent, #1e8e3e);
+  background: var(--android-soft, rgba(30, 142, 62, 0.09));
+}
+
+.vs-mem-box--warn {
+  border-color: var(--warn-accent, #d97706);
+  background: var(--warn-soft, rgba(217, 119, 6, 0.12));
+  animation: vs-pop-in 0.26s ease;
+}
+
+.vs-mem-box--danger {
+  border-color: var(--danger-accent, #dc2626);
+  background: var(--danger-soft, rgba(220, 38, 38, 0.1));
+  animation: vs-shake 0.35s ease;
+}
+
+.vs-mem-box--gone {
+  opacity: 0.42;
+  border-style: dashed;
+}
+
+.vs-mem-addr {
+  font-size: 0.66rem;
+  color: var(--text-muted, #6b7280);
+}
+
+/* ---------- Pipeline Gates (Scene 3) ---------- */
+
+.vs-pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.vs-gate {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle, #e5e7eb);
+  background: var(--bg-surface, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  min-width: 0;
+  transition: all 0.2s ease;
+}
+
+.vs-gate--active {
+  border-color: var(--android-accent, #1e8e3e);
+  background: var(--android-soft, rgba(30, 142, 62, 0.08));
+  transform: translateY(-2px);
+}
+
+.vs-gate--skipped {
+  border-style: dashed;
+  opacity: 0.55;
+  background: var(--bg-subtle, #f3f4f6);
+}
+
+.vs-gate--caught {
+  border-color: var(--warn-accent, #d97706);
+  background: var(--warn-soft, rgba(217, 119, 6, 0.12));
+}
+
+/* ---------- Sealed Branches (Scene 2) ---------- */
+
+.vs-branch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.vs-branch-row {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, #e5e7eb);
+  background: var(--bg-subtle, #f8fafc);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.vs-branch-row--ios-active {
+  border-color: var(--ios-accent, #0071e3);
+  background: var(--ios-soft, rgba(0, 113, 227, 0.1));
+}
+
+.vs-branch-row--android-active {
+  border-color: var(--android-accent, #1e8e3e);
+  background: var(--android-soft, rgba(30, 142, 62, 0.1));
+}
+
+.vs-branch-row--missing {
+  border-color: var(--danger-accent, #dc2626);
+  background: var(--danger-soft, rgba(220, 38, 38, 0.09));
+  border-style: dashed;
+}
+
+/* ---------- Survival Vaults (Scene 7) ---------- */
+
+.vs-vault-card {
+  border-radius: 16px;
+  border: 1px solid var(--border-subtle, #e5e7eb);
+  background: var(--bg-surface, #ffffff);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.2s ease;
+}
+
+.vs-vault-card--protected {
+  border-color: var(--android-accent, #1e8e3e);
+  background: var(--android-soft, rgba(30, 142, 62, 0.07));
+  animation: vs-flash-safe 0.45s ease;
+}
+
+.vs-vault-card--shattered {
+  border-color: var(--danger-accent, #dc2626);
+  background: var(--danger-soft, rgba(220, 38, 38, 0.07));
+  animation: vs-shake 0.36s ease;
+}
+
+.vs-vault-payload {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-subtle, #f3f4f6);
+  font-size: 0.76rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* ---------- Slot Table & Lazy Window (Deck 3) ---------- */
+
+.vs-slot-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vs-slot-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, #e5e7eb);
+  background: var(--bg-elevated, #ffffff);
+  transition: all 0.22s ease;
+}
+
+.vs-slot-cell--gap {
+  border-style: dashed;
+  background: var(--bg-subtle, #f3f4f6);
+  color: var(--text-muted, #6b7280);
+}
+
+.vs-slot-cell--updated {
+  border-color: var(--android-accent, #1e8e3e);
+  background: var(--android-soft, rgba(30, 142, 62, 0.11));
+  animation: vs-pop-in 0.24s ease;
+}
+
+.vs-slot-cell--warn {
+  border-color: var(--warn-accent, #d97706);
+  background: var(--warn-soft, rgba(217, 119, 6, 0.13));
+}
+
+/* ---------- Modifier Order Sandbox (Scene 12) ---------- */
+
+.vs-mod-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.vs-mod-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle, #e5e7eb);
+  background: var(--bg-elevated, #ffffff);
+}
+
+.vs-mod-arrows {
+  display: inline-flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.vs-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong, #d1d5db);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #111827);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.vs-icon-btn:hover:not(:disabled) {
+  background: var(--bg-subtle, #f3f4f6);
+}
+
+.vs-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.vs-mod-preview-stage {
+  min-height: 196px;
+  border-radius: 14px;
+  border: 1px dashed var(--border-strong, #cbd5e1);
+  background: var(--bg-subtle, #f8fafc);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  gap: 10px;
+  position: relative;
+}
+
+/* ---------- Phone Inner UI Components ---------- */
+
+.vs-phone-search {
+  width: 100%;
+  padding: 6px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong, #d1d5db);
+  background: var(--bg-surface, #ffffff);
+  color: var(--text-primary, #111827);
+  font-size: 0.76rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vs-phone-banner {
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.vs-phone-banner--danger {
+  background: var(--danger-soft, rgba(220, 38, 38, 0.14));
+  color: var(--danger-accent, #dc2626);
+  animation: vs-flash-danger 0.55s ease;
+}
+
+.vs-phone-banner--safe {
+  background: var(--android-soft, rgba(30, 142, 62, 0.14));
+  color: var(--android-accent, #1e8e3e);
+  animation: vs-flash-safe 0.45s ease;
+}
+
+.vs-phone-banner--ios {
+  background: var(--ios-soft, rgba(0, 113, 227, 0.12));
+  color: var(--ios-accent, #0071e3);
+}
+
+.vs-phone-card {
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-subtle, #e5e7eb);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-primary, #111827);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.vs-range {
+  width: 100%;
+  accent-color: var(--android-accent, #1e8e3e);
+  cursor: pointer;
+}
+
+.vs-event-log {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.vs-event-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--bg-subtle, #f3f4f6);
+  font-size: 0.75rem;
+  animation: vs-pop-in 0.2s ease;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes vs-pop-in {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes vs-rotate-snap {
+  0% {
+    transform: rotate(-6deg) scale(0.96);
+  }
+  65% {
+    transform: rotate(1.5deg) scale(1.01);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes vs-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-2px); }
+}
+
+@keyframes vs-flash-danger {
+  0% { background: rgba(220, 38, 38, 0.34); }
+  100% { background: var(--danger-soft, rgba(220, 38, 38, 0.14)); }
+}
+
+@keyframes vs-flash-safe {
+  0% { background: rgba(30, 142, 62, 0.28); }
+  100% { background: var(--android-soft, rgba(30, 142, 62, 0.14)); }
+}
+
+@keyframes vs-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(30, 142, 62, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(30, 142, 62, 0);
+  }
+}
+
+.vs-ripple-hit {
+  animation: vs-pulse-ring 0.45s ease-out;
+}
+
+/* ---------- Mobile-First Responsive Rules (<= 640px & 375px safe) ---------- */
+
+@media (max-width: 720px) {
+  .vs-timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .vs-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vs-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .vs-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vs-pill-btn {
+    min-height: 42px;
+    padding: 8px 13px;
+    font-size: 0.8rem;
+  }
+
+  .vs-icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 560px) {
+  .vs-dual-phones {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .vs-phone {
+    max-width: 280px;
+    min-height: 286px;
+  }
+
+  .vs-phone--landscape {
+    max-width: 100%;
+    min-height: 196px;
+  }
+
+  .vs-mem-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vs-pipeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vs-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
